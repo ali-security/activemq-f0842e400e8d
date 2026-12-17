@@ -16,6 +16,8 @@
  */
 package org.apache.activemq.config;
 
+import static org.apache.activemq.util.VmTransportTestUtils.resetVmTransportFactory;
+
 import java.io.File;
 import java.util.Hashtable;
 
@@ -29,6 +31,20 @@ import org.apache.activemq.test.JmsTopicSendReceiveWithTwoConnectionsTest;
  *
  */
 public class BrokerXmlConfigFromJNDITest extends JmsTopicSendReceiveWithTwoConnectionsTest {
+
+    @Override
+    protected void setUp() throws Exception {
+        // reset before each test
+        resetVmTransportFactory("xbean");
+        super.setUp();
+    }
+
+    @Override
+    protected void tearDown() throws Exception {
+        super.tearDown();
+        resetVmTransportFactory();
+    }
+
     @Override
     protected ActiveMQConnectionFactory createConnectionFactory() throws Exception {
         assertBaseDirectoryContainsSpaces();
